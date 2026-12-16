@@ -1,0 +1,18 @@
+Offline model and static checks (Python; no Cisco IOS/Packet Tracer)
+PASS: 17 endpoint port assignments, VLANs, trunks, addressing and guest ACL text are consistent.
+Runtime Packet Tracer verification is still required.
+test_16_distinct_leases_correct_subnets (__main__.TestNetwork.test_16_distinct_leases_correct_subnets) ... ok
+test_department_dns_and_intranet_http_route (__main__.TestNetwork.test_department_dns_and_intranet_http_route) ... ok
+test_department_to_department (__main__.TestNetwork.test_department_to_department) ... ok
+test_fault_incorrect_access_vlan (__main__.TestNetwork.test_fault_incorrect_access_vlan) ... ok
+test_fault_missing_trunk_vlan (__main__.TestNetwork.test_fault_missing_trunk_vlan) ... ok
+test_guest_dns_allowed_over_udp_and_tcp (__main__.TestNetwork.test_guest_dns_allowed_over_udp_and_tcp) ... ok
+test_guest_other_dns_and_department_access_denied (__main__.TestNetwork.test_guest_other_dns_and_department_access_denied) ... ok
+test_guest_own_gateway_ping_allowed (__main__.TestNetwork.test_guest_own_gateway_ping_allowed) ... ok
+test_guest_same_vlan_still_allowed (__main__.TestNetwork.test_guest_same_vlan_still_allowed) ... ok
+test_same_vlan_across_trunk (__main__.TestNetwork.test_same_vlan_across_trunk) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.022s
+
+OK
