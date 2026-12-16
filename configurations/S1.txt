@@ -1,0 +1,139 @@
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+vlan 10
+name IT
+exit
+vlan 20
+name HR
+exit
+vlan 30
+name FINANCE
+exit
+vlan 40
+name GUEST
+exit
+vlan 50
+name SERVERS
+exit
+interface GigabitEthernet0/1
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50
+no shutdown
+exit
+interface GigabitEthernet0/2
+switchport mode trunk
+switchport trunk allowed vlan 10,20,30,40,50
+no shutdown
+exit
+interface FastEthernet0/1
+description IT endpoint
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/2
+description IT endpoint
+switchport mode access
+switchport access vlan 10
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/3
+description HR endpoint
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/4
+description HR endpoint
+switchport mode access
+switchport access vlan 20
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/5
+description FINANCE endpoint
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/6
+description FINANCE endpoint
+switchport mode access
+switchport access vlan 30
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/7
+description GUEST endpoint
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/8
+description GUEST endpoint
+switchport mode access
+switchport access vlan 40
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/9
+description DNS and HTTP server
+switchport mode access
+switchport access vlan 50
+spanning-tree portfast
+no shutdown
+exit
+interface FastEthernet0/10
+shutdown
+exit
+interface FastEthernet0/11
+shutdown
+exit
+interface FastEthernet0/12
+shutdown
+exit
+interface FastEthernet0/13
+shutdown
+exit
+interface FastEthernet0/14
+shutdown
+exit
+interface FastEthernet0/15
+shutdown
+exit
+interface FastEthernet0/16
+shutdown
+exit
+interface FastEthernet0/17
+shutdown
+exit
+interface FastEthernet0/18
+shutdown
+exit
+interface FastEthernet0/19
+shutdown
+exit
+interface FastEthernet0/20
+shutdown
+exit
+interface FastEthernet0/21
+shutdown
+exit
+interface FastEthernet0/22
+shutdown
+exit
+interface FastEthernet0/23
+shutdown
+exit
+interface FastEthernet0/24
+shutdown
+exit
+end
+write memory

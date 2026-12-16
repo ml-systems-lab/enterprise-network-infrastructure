@@ -1,0 +1,18 @@
+digraph Network {
+graph [bgcolor="white",pad=0.3,rankdir=TB,label="Enterprise network • planned topology",labelloc=t,fontsize=20,fontname="Arial"];
+node [shape=box,style="rounded,filled",fillcolor="#eef5ff",color="#3564a2",fontname="Arial",fontsize=11,margin="0.16,0.1"];
+edge [color="#64748b",fontname="Arial",fontsize=9,dir=none];
+r [label="R1 | Cisco 2911\nRouter-on-a-stick • DHCP\nG0/0.10–50"];
+s1 [label="S1 | 2960-24TT"];
+s2 [label="S2 | 2960-24TT"];
+r -> s1 [label="G0/0 ↔ Gi0/1\n802.1Q trunk"];
+s1 -> s2 [label="Gi0/2 ↔ Gi0/1\n802.1Q trunk"];
+{rank=same;s1;s2}
+a [label="8 PCs • 2 per department\nFa0/1–2 IT • VLAN 10\nFa0/3–4 HR • VLAN 20\nFa0/5–6 Finance • VLAN 30\nFa0/7–8 Guest • VLAN 40"];
+b [label="8 PCs • 2 per department\nFa0/1–2 IT • VLAN 10\nFa0/3–4 HR • VLAN 20\nFa0/5–6 Finance • VLAN 30\nFa0/7–8 Guest • VLAN 40"];
+dns [label="DNS01 • VLAN 50\n192.168.50.10\nDNS + HTTP",fillcolor="#e8f2e9",color="#497e50"];
+acl [label="GUEST_IN on R1 G0/0.40\nAllow DHCP, DNS and gateway ping\nDeny other routed guest traffic",fillcolor="#f8ede4",color="#b77938"];
+s1 -> a; s2 -> b; s1 -> dns [label="Fa0/9"];
+r -> acl [style=dashed,label="policy",constraint=false];
+{rank=same;dns;a;b}
+}

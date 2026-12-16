@@ -1,0 +1,73 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface GigabitEthernet0/0
+no ip address
+no shutdown
+exit
+interface GigabitEthernet0/0.10
+description IT VLAN gateway
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.20
+description HR VLAN gateway
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.30
+description FINANCE VLAN gateway
+encapsulation dot1Q 30
+ip address 192.168.30.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.40
+description GUEST VLAN gateway
+encapsulation dot1Q 40
+ip address 192.168.40.1 255.255.255.0
+exit
+interface GigabitEthernet0/0.50
+description SERVERS VLAN gateway
+encapsulation dot1Q 50
+ip address 192.168.50.1 255.255.255.0
+exit
+ip dhcp excluded-address 192.168.10.1 192.168.10.49
+ip dhcp pool IT
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+dns-server 192.168.50.10
+exit
+ip dhcp excluded-address 192.168.20.1 192.168.20.49
+ip dhcp pool HR
+network 192.168.20.0 255.255.255.0
+default-router 192.168.20.1
+dns-server 192.168.50.10
+exit
+ip dhcp excluded-address 192.168.30.1 192.168.30.49
+ip dhcp pool FINANCE
+network 192.168.30.0 255.255.255.0
+default-router 192.168.30.1
+dns-server 192.168.50.10
+exit
+ip dhcp excluded-address 192.168.40.1 192.168.40.49
+ip dhcp pool GUEST
+network 192.168.40.0 255.255.255.0
+default-router 192.168.40.1
+dns-server 192.168.50.10
+exit
+ip access-list extended GUEST_IN
+remark Permit DHCP bootstrapping before source IP is assigned
+permit udp any eq 68 any eq 67
+remark Permit DNS to lab server only
+permit udp 192.168.40.0 0.0.0.255 host 192.168.50.10 eq 53
+permit tcp 192.168.40.0 0.0.0.255 host 192.168.50.10 eq 53
+remark Permit ICMP to guest gateway for local diagnostics
+permit icmp 192.168.40.0 0.0.0.255 host 192.168.40.1 echo
+remark Block all other routed traffic from guest VLAN
+deny ip any any
+exit
+interface GigabitEthernet0/0.40
+ip access-group GUEST_IN in
+exit
+end
+write memory
